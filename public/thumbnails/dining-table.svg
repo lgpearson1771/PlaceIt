@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Dining Table: top-down view -->
+  <rect x="10" y="15" width="80" height="70" rx="2" fill="#92400E" stroke="#78350F" stroke-width="1.5"/>
+  <rect x="14" y="19" width="4" height="4" rx="1" fill="#78350F"/>
+  <rect x="82" y="19" width="4" height="4" rx="1" fill="#78350F"/>
+  <rect x="14" y="77" width="4" height="4" rx="1" fill="#78350F"/>
+  <rect x="82" y="77" width="4" height="4" rx="1" fill="#78350F"/>
+</svg>

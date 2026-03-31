@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Armchair: top-down view -->
+  <rect x="15" y="10" width="70" height="15" rx="3" fill="#4B5563" stroke="#374151" stroke-width="1.5"/>
+  <rect x="15" y="25" width="70" height="60" rx="3" fill="#6B7280" stroke="#4B5563" stroke-width="1.5"/>
+  <rect x="15" y="25" width="15" height="60" rx="3" fill="#4B5563" stroke="#374151" stroke-width="1"/>
+  <rect x="70" y="25" width="15" height="60" rx="3" fill="#4B5563" stroke="#374151" stroke-width="1"/>
+</svg>

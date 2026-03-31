@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Area Rug: top-down view -->
+  <rect x="5" y="12" width="90" height="76" rx="1" fill="#8B5CF6" stroke="#7C3AED" stroke-width="1.5"/>
+  <rect x="12" y="18" width="76" height="64" rx="1" fill="none" stroke="#A78BFA" stroke-width="1"/>
+  <line x1="30" y1="12" x2="30" y2="88" stroke="#A78BFA" stroke-width="0.5" stroke-dasharray="4"/>
+  <line x1="70" y1="12" x2="70" y2="88" stroke="#A78BFA" stroke-width="0.5" stroke-dasharray="4"/>
+  <line x1="5" y1="40" x2="95" y2="40" stroke="#A78BFA" stroke-width="0.5" stroke-dasharray="4"/>
+  <line x1="5" y1="60" x2="95" y2="60" stroke="#A78BFA" stroke-width="0.5" stroke-dasharray="4"/>
+</svg>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Side Table: top-down view -->
+  <rect x="20" y="20" width="60" height="60" rx="2" fill="#92400E" stroke="#78350F" stroke-width="1.5"/>
+  <rect x="23" y="23" width="4" height="4" rx="1" fill="#78350F"/>
+  <rect x="73" y="23" width="4" height="4" rx="1" fill="#78350F"/>
+  <rect x="23" y="73" width="4" height="4" rx="1" fill="#78350F"/>
+  <rect x="73" y="73" width="4" height="4" rx="1" fill="#78350F"/>
+</svg>

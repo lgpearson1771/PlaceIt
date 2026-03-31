@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <!-- Wardrobe: top-down view (front face) -->
+  <rect x="10" y="5" width="80" height="90" rx="2" fill="#D1D5DB" stroke="#9CA3AF" stroke-width="1.5"/>
+  <line x1="50" y1="5" x2="50" y2="95" stroke="#9CA3AF" stroke-width="1.5"/>
+  <circle cx="45" cy="50" r="2" fill="#6B7280"/>
+  <circle cx="55" cy="50" r="2" fill="#6B7280"/>
+</svg>
