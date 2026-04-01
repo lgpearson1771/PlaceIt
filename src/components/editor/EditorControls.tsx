@@ -1,4 +1,5 @@
 import { ZoomIn, ZoomOut, Maximize, Grid3x3 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useEditorStore } from '../../stores/editorStore';
 
 const MIN_ZOOM = 0.1;
@@ -6,6 +7,7 @@ const MAX_ZOOM = 5;
 const ZOOM_STEP = 0.15;
 
 export function EditorControls() {
+  const { t } = useTranslation();
   const zoom = useEditorStore((s) => s.zoom);
   const setZoom = useEditorStore((s) => s.setZoom);
   const setPan = useEditorStore((s) => s.setPan);
@@ -24,7 +26,7 @@ export function EditorControls() {
 
   return (
     <div className="absolute bottom-4 right-4 z-20 flex items-center gap-1 rounded-lg bg-gray-900/75 backdrop-blur-md border border-gray-700/50 px-1.5 py-1 shadow-lg select-none">
-      <Btn title="Zoom out" onClick={zoomOut}>
+      <Btn title={t('editor.zoomOut')} onClick={zoomOut}>
         <ZoomOut size={15} />
       </Btn>
 
@@ -32,20 +34,20 @@ export function EditorControls() {
         {pct}
       </span>
 
-      <Btn title="Zoom in" onClick={zoomIn}>
+      <Btn title={t('editor.zoomIn')} onClick={zoomIn}>
         <ZoomIn size={15} />
       </Btn>
 
       <Divider />
 
-      <Btn title="Zoom to fit" onClick={zoomToFit}>
+      <Btn title={t('editor.zoomToFit')} onClick={zoomToFit}>
         <Maximize size={15} />
       </Btn>
 
       <Divider />
 
       <Btn
-        title="Toggle grid"
+        title={t('editor.toggleGrid')}
         onClick={toggleGrid}
         active={gridVisible}
       >

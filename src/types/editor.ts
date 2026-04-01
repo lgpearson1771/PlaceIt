@@ -19,6 +19,11 @@ export interface EditorState {
   clipboard: PlacedFurniture | null; // copied furniture item for paste
 }
 
-export interface ViewMode {
-  type: '2d' | '3d' | 'split';
+export interface Measurement {
+  id: string;
+  startX: number;
+  startY: number;
+  endX: number;
+  endY: number;
+  distanceCm: number;
 }

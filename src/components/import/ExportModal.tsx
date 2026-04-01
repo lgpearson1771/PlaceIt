@@ -1,5 +1,6 @@
 import { useCallback, useRef, useState } from 'react';
 import { Image, FileJson, Upload, AlertCircle, FileCode2, FileText } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Modal } from '../ui/Modal';
 import { useUIStore } from '../../stores/uiStore';
 import { useEditorStore } from '../../stores/editorStore';
@@ -10,6 +11,7 @@ import { importProjectFromJson, downloadBlob } from '../../utils/export';
 type FeedbackKey = 'png' | 'svg' | 'pdf' | 'json' | 'import' | null;
 
 export function ExportModal() {
+  const { t } = useTranslation();
   const { showExportModal, setShowExportModal } = useUIStore();
   const stageRef = useEditorStore((s) => s.stageRef);
   const setFloorPlan = useEditorStore((s) => s.setFloorPlan);
@@ -89,7 +91,7 @@ export function ExportModal() {
         showFeedback('import');
         setTimeout(close, 800);
       } catch {
-        setImportError('Failed to import project. The file may be corrupted or in an unsupported format.');
+        setImportError(t('exportModal.importError'));
       }
 
       e.target.value = '';
@@ -107,7 +109,7 @@ export function ExportModal() {
         onChange={handleFileChange}
       />
 
-      <Modal open={showExportModal} onClose={close} title="Export Project" width="max-w-md">
+      <Modal open={showExportModal} onClose={close} title={t('exportModal.title')} width="max-w-md">
         <div className="flex flex-col gap-3">
           {/* ─── Import error ─── */}
           {importError && (
@@ -134,13 +136,13 @@ export function ExportModal() {
             </div>
             <div className="min-w-0">
               <div className="text-sm font-medium text-gray-100">
-                Export as PNG
+                {t('exportModal.exportPng')}
                 {feedback === 'png' && (
-                  <span className="ml-2 text-xs text-emerald-400">Downloaded!</span>
+                  <span className="ml-2 text-xs text-emerald-400">{t('exportModal.downloaded')}</span>
                 )}
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
-                Screenshot of the 2D canvas with furniture
+                {t('exportModal.exportPngDesc')}
               </p>
             </div>
           </button>
@@ -160,13 +162,13 @@ export function ExportModal() {
             </div>
             <div className="min-w-0">
               <div className="text-sm font-medium text-gray-100">
-                Export as SVG
+                {t('exportModal.exportSvg')}
                 {feedback === 'svg' && (
-                  <span className="ml-2 text-xs text-emerald-400">Downloaded!</span>
+                  <span className="ml-2 text-xs text-emerald-400">{t('exportModal.downloaded')}</span>
                 )}
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
-                Vector graphic of the furniture layout
+                {t('exportModal.exportSvgDesc')}
               </p>
             </div>
           </button>
@@ -186,13 +188,13 @@ export function ExportModal() {
             </div>
             <div className="min-w-0">
               <div className="text-sm font-medium text-gray-100">
-                Export as PDF
+                {t('exportModal.exportPdf')}
                 {feedback === 'pdf' && (
-                  <span className="ml-2 text-xs text-emerald-400">Downloaded!</span>
+                  <span className="ml-2 text-xs text-emerald-400">{t('exportModal.downloaded')}</span>
                 )}
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
-                Print-ready document with furniture list
+                {t('exportModal.exportPdfDesc')}
               </p>
             </div>
           </button>
@@ -212,13 +214,13 @@ export function ExportModal() {
             </div>
             <div className="min-w-0">
               <div className="text-sm font-medium text-gray-100">
-                Export as JSON
+                {t('exportModal.exportJson')}
                 {feedback === 'json' && (
-                  <span className="ml-2 text-xs text-emerald-400">Downloaded!</span>
+                  <span className="ml-2 text-xs text-emerald-400">{t('exportModal.downloaded')}</span>
                 )}
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
-                Full project file for re-importing later
+                {t('exportModal.exportJsonDesc')}
               </p>
             </div>
           </button>
@@ -238,13 +240,13 @@ export function ExportModal() {
             </div>
             <div className="min-w-0">
               <div className="text-sm font-medium text-gray-100">
-                Import JSON
+                {t('exportModal.importJson')}
                 {feedback === 'import' && (
-                  <span className="ml-2 text-xs text-emerald-400">Restored!</span>
+                  <span className="ml-2 text-xs text-emerald-400">{t('exportModal.restored')}</span>
                 )}
               </div>
               <p className="text-xs text-gray-400 mt-0.5">
-                Load a previously exported project file
+                {t('exportModal.importJsonDesc')}
               </p>
             </div>
           </button>

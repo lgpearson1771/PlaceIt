@@ -2,6 +2,7 @@ import { renderHook, act } from '@testing-library/react';
 import { useKeyboard } from '../useKeyboard';
 import { useFurnitureStore } from '../../stores/furnitureStore';
 import { useEditorStore } from '../../stores/editorStore';
+import { useUIStore } from '../../stores/uiStore';
 
 function setupWithSelectedItem() {
   const item = {
@@ -27,6 +28,7 @@ beforeEach(() => {
   useFurnitureStore.setState({ items: [] });
   useFurnitureStore.temporal.getState().clear();
   useEditorStore.setState({ selectedFurnitureId: null, clipboard: null });
+  useUIStore.setState({ showShortcutModal: false });
   // Ensure activeElement is body (default in jsdom)
   if (document.activeElement && document.activeElement !== document.body) {
     (document.activeElement as HTMLElement).blur?.();
@@ -294,6 +296,18 @@ describe('useKeyboard', () => {
 
       expect(() => fireKey('Escape')).not.toThrow();
       expect(useEditorStore.getState().selectedFurnitureId).toBeNull();
+    });
+
+    it('pressing ? toggles showShortcutModal in uiStore', () => {
+      renderHook(() => useKeyboard());
+
+      expect(useUIStore.getState().showShortcutModal).toBe(false);
+
+      fireKey('?', { shiftKey: true });
+      expect(useUIStore.getState().showShortcutModal).toBe(true);
+
+      fireKey('?', { shiftKey: true });
+      expect(useUIStore.getState().showShortcutModal).toBe(false);
     });
   });
 

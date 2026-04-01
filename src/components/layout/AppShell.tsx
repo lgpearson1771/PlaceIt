@@ -4,6 +4,7 @@ import {
   ChevronDown,
   ChevronUp,
 } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { Toolbar } from './Toolbar';
 import { PanelResizer } from './PanelResizer';
 import { useUIStore } from '../../stores/uiStore';
@@ -15,12 +16,15 @@ import { UrlExtractor } from '../import/UrlExtractor';
 import { FloorPlanEditor } from '../editor/FloorPlanEditor';
 import { ExportModal } from '../import/ExportModal';
 import { CleanFloorPlanModal } from '../import/CleanFloorPlanModal';
+import { AutoRestoreBanner } from './AutoRestoreBanner';
+import { ShortcutHelpModal } from '../ui/ShortcutHelpModal';
 
 /* ═══════════════════════════════════════════════════════
    AppShell — the full-viewport layout for PlaceIt
    ═══════════════════════════════════════════════════════ */
 
 export function AppShell() {
+  const { t } = useTranslation();
   /* ─── UI state from store ─── */
   const { previewHeight, setPreviewHeight, setShowUrlModal, setShowExportModal } = useUIStore();
 
@@ -54,6 +58,14 @@ export function AppShell() {
 
   return (
     <div className="h-screen w-screen flex flex-col bg-gray-950 text-gray-100 overflow-hidden">
+      {/* Skip-to-content link for keyboard users */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:px-4 focus:py-2 focus:bg-indigo-600 focus:text-white focus:rounded-lg focus:text-sm focus:font-medium"
+      >
+        Skip to content
+      </a>
+
       {/* hidden file input for toolbar upload button */}
       <input
         ref={fileInputRef}
@@ -63,6 +75,9 @@ export function AppShell() {
         onChange={handleFileChange}
       />
 
+      {/* ─── Auto-Restore Banner ─── */}
+      <AutoRestoreBanner />
+
       {/* ─── URL Extractor Modal ─── */}
       <UrlExtractor />
 
@@ -71,6 +86,9 @@ export function AppShell() {
 
       {/* ─── Clean Floor Plan Modal ─── */}
       <CleanFloorPlanModal open={showCleanModal} onClose={() => setShowCleanModal(false)} />
+
+      {/* ─── Shortcut Help Modal ─── */}
+      <ShortcutHelpModal />
 
       {/* ─── Top Toolbar ─── */}
       <Toolbar
@@ -99,7 +117,7 @@ export function AppShell() {
         {/* ─── Center + Bottom stack ─── */}
         <div className="flex-1 flex flex-col min-w-0 min-h-0">
           {/* ─── Center Canvas Area ─── */}
-          <div className="flex-1 relative min-h-0">
+          <div id="main-content" className="flex-1 relative min-h-0">
             {floorPlanImage ? (
               <FloorPlanEditor />
             ) : (
@@ -139,11 +157,11 @@ export function AppShell() {
             <div className="h-9 flex items-center justify-between px-3 border-b border-gray-800/40">
               <div className="flex items-center gap-2 text-xs font-medium text-gray-400">
                 <Box size={14} className="text-indigo-400" />
-                3D Preview
+                {t('preview.title')}
               </div>
               <button
                 onClick={togglePreview}
-                title={previewOpen ? 'Collapse 3D preview' : 'Expand 3D preview'}
+                title={previewOpen ? t('preview.collapse') : t('preview.expand')}
                 className="p-1 rounded hover:bg-white/[0.06] text-gray-500 hover:text-gray-300 transition-colors cursor-pointer"
               >
                 {previewOpen ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
@@ -168,7 +186,7 @@ export function AppShell() {
               }
             >
               <Box size={12} />
-              Show 3D Preview
+              {t('preview.show')}
               <ChevronUp size={12} />
             </button>
           )}

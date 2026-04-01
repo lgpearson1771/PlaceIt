@@ -50,6 +50,21 @@
   50%      { border-color: rgba(99, 102, 241, 0.6); }
 }
 
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -100%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.animate-slide-down {
+  animation: slide-down 0.3s ease-out;
+}
+
 /* ─── Custom scrollbar for catalog panels ─── */
 .scrollbar-thin {
   scrollbar-width: thin;
@@ -67,6 +82,19 @@
 }
 .scrollbar-thin::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.14);
+}
+
+/* ─── Screen-reader-only utility ─── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
 }
 
 /* ─── Utility classes for responsive sidebar ─── */

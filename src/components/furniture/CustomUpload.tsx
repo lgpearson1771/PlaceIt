@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ImagePlus } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { CustomUploadModal } from './CustomUploadModal';
 
 export function CustomUpload() {
+  const { t } = useTranslation();
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
@@ -32,10 +34,10 @@ export function CustomUpload() {
         </div>
         <div className="text-center">
           <p className="text-[11px] font-medium text-gray-400 group-hover:text-gray-300 transition-colors">
-            Upload Furniture Photo
+            {t('customUpload.title')}
           </p>
           <p className="text-[9px] text-gray-600 mt-0.5">
-            Turn a photo into a 3D model
+            {t('customUpload.description')}
           </p>
         </div>
       </button>

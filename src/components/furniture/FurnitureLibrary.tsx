@@ -1,10 +1,12 @@
 import { useState, useMemo } from 'react';
 import { Search, X, Armchair } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { furnitureCatalog, categories } from '../../data/furnitureCatalog';
 import type { FurnitureDefinition } from '../../types/furniture';
 import { FurnitureCard } from './FurnitureCard';
 
 export function FurnitureLibrary() {
+  const { t } = useTranslation();
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState<
     FurnitureDefinition['category'] | 'all'
@@ -32,7 +34,7 @@ export function FurnitureLibrary() {
           />
           <input
             type="text"
-            placeholder="Search furniture…"
+            placeholder={t('sidebar.searchPlaceholder')}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className={
@@ -57,7 +59,7 @@ export function FurnitureLibrary() {
       {/* ─── Category pills ─── */}
       <div className="px-3 pb-2 flex flex-wrap gap-1">
         <CategoryPill
-          label="All"
+          label={t('sidebar.allCategory')}
           active={activeCategory === 'all'}
           onClick={() => setActiveCategory('all')}
         />
@@ -76,7 +78,7 @@ export function FurnitureLibrary() {
         {filteredItems.length === 0 ? (
           <div className="flex flex-col items-center justify-center h-full text-gray-500 text-xs gap-2">
             <Armchair size={28} strokeWidth={1.5} />
-            <span>No furniture found</span>
+            <span>{t('sidebar.noItems')}</span>
           </div>
         ) : (
           <div className="grid grid-cols-2 gap-1.5">

@@ -8,6 +8,10 @@ const initialState = {
   showExportModal: false,
   isLoading: false,
   loadingMessage: '',
+  rulersVisible: false,
+  showShortcutModal: false,
+  autoSaveEnabled: true,
+  lastSavedAt: null,
 };
 
 describe('uiStore', () => {
@@ -25,6 +29,10 @@ describe('uiStore', () => {
       expect(s.showExportModal).toBe(false);
       expect(s.isLoading).toBe(false);
       expect(s.loadingMessage).toBe('');
+      expect(s.rulersVisible).toBe(false);
+      expect(s.showShortcutModal).toBe(false);
+      expect(s.autoSaveEnabled).toBe(true);
+      expect(s.lastSavedAt).toBeNull();
     });
   });
 
@@ -43,7 +51,7 @@ describe('uiStore', () => {
   });
 
   describe('setActiveTool', () => {
-    it.each(['select', 'pan', 'place'] as const)('sets to %s', (tool) => {
+    it.each(['select', 'pan', 'place', 'measure'] as const)('sets to %s', (tool) => {
       useUIStore.getState().setActiveTool(tool);
       expect(useUIStore.getState().activeTool).toBe(tool);
     });
@@ -88,6 +96,44 @@ describe('uiStore', () => {
       const s = useUIStore.getState();
       expect(s.isLoading).toBe(false);
       expect(s.loadingMessage).toBe('');
+    });
+  });
+
+  describe('toggleRulers', () => {
+    it('toggles false → true → false', () => {
+      expect(useUIStore.getState().rulersVisible).toBe(false);
+      useUIStore.getState().toggleRulers();
+      expect(useUIStore.getState().rulersVisible).toBe(true);
+      useUIStore.getState().toggleRulers();
+      expect(useUIStore.getState().rulersVisible).toBe(false);
+    });
+  });
+
+  describe('setShowShortcutModal', () => {
+    it('sets true and false', () => {
+      useUIStore.getState().setShowShortcutModal(true);
+      expect(useUIStore.getState().showShortcutModal).toBe(true);
+      useUIStore.getState().setShowShortcutModal(false);
+      expect(useUIStore.getState().showShortcutModal).toBe(false);
+    });
+  });
+
+  describe('setAutoSaveEnabled', () => {
+    it('sets true and false', () => {
+      useUIStore.getState().setAutoSaveEnabled(false);
+      expect(useUIStore.getState().autoSaveEnabled).toBe(false);
+      useUIStore.getState().setAutoSaveEnabled(true);
+      expect(useUIStore.getState().autoSaveEnabled).toBe(true);
+    });
+  });
+
+  describe('setLastSavedAt', () => {
+    it('sets a timestamp and clears to null', () => {
+      const ts = Date.now();
+      useUIStore.getState().setLastSavedAt(ts);
+      expect(useUIStore.getState().lastSavedAt).toBe(ts);
+      useUIStore.getState().setLastSavedAt(null);
+      expect(useUIStore.getState().lastSavedAt).toBeNull();
     });
   });
 });

@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { useEditorStore } from '../stores/editorStore';
 import { useFurnitureStore } from '../stores/furnitureStore';
+import { useUIStore } from '../stores/uiStore';
+import { useMeasurementStore } from '../stores/measurementStore';
 import { generateInstanceId } from '../utils/geometry';
 
 const NUDGE_PX = 5;
@@ -16,6 +18,14 @@ export function useKeyboard() {
       // Only act when no input/textarea is focused
       const tag = (document.activeElement as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      // Toggle shortcut help modal — before selection guard
+      if (e.key === '?' || (e.key === '/' && e.shiftKey)) {
+        e.preventDefault();
+        const { showShortcutModal, setShowShortcutModal } = useUIStore.getState();
+        setShowShortcutModal(!showShortcutModal);
+        return;
+      }
 
       const ctrl = e.ctrlKey || e.metaKey;
 
@@ -88,6 +98,21 @@ export function useKeyboard() {
 
       if (e.key === 'Escape') {
         setSelectedFurniture(null);
+        // Cancel any in-progress measurement and switch back to select
+        useMeasurementStore.getState().cancelMeasurement();
+        if (useUIStore.getState().activeTool === 'measure') {
+          useUIStore.getState().setActiveTool('select');
+        }
+      }
+
+      // M key — toggle measure tool
+      if (e.key === 'm' || e.key === 'M') {
+        if (!ctrl) {
+          e.preventDefault();
+          const ui = useUIStore.getState();
+          ui.setActiveTool(ui.activeTool === 'measure' ? 'select' : 'measure');
+          return;
+        }
       }
 
       if (!selectedFurnitureId) return;

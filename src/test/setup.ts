@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom';
+import '../i18n';
 
 // Stub URL.createObjectURL / revokeObjectURL (not available in jsdom)
 if (typeof URL.createObjectURL === 'undefined') {

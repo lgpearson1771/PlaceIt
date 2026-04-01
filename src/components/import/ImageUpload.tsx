@@ -1,11 +1,13 @@
 import { useCallback, useRef, useState, type DragEvent, type ChangeEvent } from 'react';
 import { ImageUp, Loader2, Trash2, Sofa, LayoutGrid, Box } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import { useFloorPlan } from '../../hooks/useFloorPlan';
 
 const ACCEPTED_TYPES = ['image/jpeg', 'image/png', 'image/gif', 'image/bmp', 'image/webp'];
 const MAX_FILE_SIZE = 25 * 1024 * 1024; // 25 MB
 
 export function ImageUpload() {
+  const { t } = useTranslation();
   const { uploadFloorPlan } = useFloorPlan();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -15,11 +17,11 @@ export function ImageUpload() {
   const processFile = useCallback(
     async (file: File) => {
       if (!ACCEPTED_TYPES.includes(file.type)) {
-        setError('Unsupported file type. Please use JPEG, PNG, GIF, BMP, or WebP.');
+        setError(t('imageUpload.errorUnsupportedType'));
         return;
       }
       if (file.size > MAX_FILE_SIZE) {
-        setError(`File is too large (${(file.size / 1024 / 1024).toFixed(1)} MB). Maximum size is 25 MB.`);
+        setError(t('imageUpload.errorFileTooLarge', { size: (file.size / 1024 / 1024).toFixed(1) }));
         return;
       }
       setError(null);
@@ -27,7 +29,7 @@ export function ImageUpload() {
       try {
         await uploadFloorPlan(file);
       } catch {
-        setError('Failed to load image. The file may be corrupted — please try another.');
+        setError(t('imageUpload.errorLoadFailed'));
       } finally {
         setIsLoading(false);
       }
@@ -81,10 +83,10 @@ export function ImageUpload() {
         {/* ─── Hero heading ─── */}
         <div className="text-center">
           <h1 className="text-2xl font-bold text-gray-100 tracking-tight mb-2">
-            Design your space
+            {t('imageUpload.heading')}
           </h1>
           <p className="text-sm text-gray-500 max-w-xs mx-auto leading-relaxed">
-            Upload a floor plan image, then drag and drop furniture to create your perfect layout.
+            {t('imageUpload.description')}
           </p>
         </div>
 
@@ -108,7 +110,7 @@ export function ImageUpload() {
           {isLoading ? (
             <div className="flex flex-col items-center gap-3">
               <Loader2 size={32} className="animate-spin text-indigo-400" />
-              <p className="text-sm text-gray-400">Loading floor plan…</p>
+              <p className="text-sm text-gray-400">{t('imageUpload.loading')}</p>
             </div>
           ) : (
             <>
@@ -127,10 +129,10 @@ export function ImageUpload() {
               </div>
               <div className="text-center">
                 <p className="text-sm font-medium text-gray-400 group-hover:text-gray-300 transition-colors">
-                  {isDragging ? 'Drop your floor plan here' : 'Upload a floor plan to get started'}
+                  {isDragging ? t('imageUpload.dropHere') : t('imageUpload.uploadCta')}
                 </p>
                 <p className="text-xs text-gray-600 mt-1">
-                  Drag & drop or click to browse — PNG, JPG, GIF, BMP, WebP
+                  {t('imageUpload.browseHint')}
                 </p>
               </div>
             </>
@@ -147,15 +149,15 @@ export function ImageUpload() {
         <div className="flex items-center gap-6 text-[11px] text-gray-600">
           <span className="flex items-center gap-1.5">
             <Sofa size={13} className="text-gray-600" />
-            Drag & drop furniture
+            {t('imageUpload.featureFurniture')}
           </span>
           <span className="flex items-center gap-1.5">
             <LayoutGrid size={13} className="text-gray-600" />
-            Snap-to-grid
+            {t('imageUpload.featureGrid')}
           </span>
           <span className="flex items-center gap-1.5">
             <Box size={13} className="text-gray-600" />
-            3D preview
+            {t('imageUpload.featurePreview')}
           </span>
         </div>
       </div>

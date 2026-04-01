@@ -1,4 +1,4 @@
-import { type ReactNode, useState, useRef, useEffect, useCallback } from 'react';
+import { type ReactNode, useState, useRef, useEffect, useCallback, useId } from 'react';
 import { createPortal } from 'react-dom';
 
 interface TooltipProps {
@@ -12,6 +12,7 @@ export function Tooltip({ content, children, delay = 400 }: TooltipProps) {
   const [coords, setCoords] = useState({ x: 0, y: 0 });
   const triggerRef = useRef<HTMLDivElement>(null);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const tooltipId = useId();
 
   const show = useCallback(() => {
     timeoutRef.current = setTimeout(() => {
@@ -45,6 +46,7 @@ export function Tooltip({ content, children, delay = 400 }: TooltipProps) {
         onMouseLeave={hide}
         onFocus={show}
         onBlur={hide}
+        aria-describedby={visible ? tooltipId : undefined}
         className="inline-flex"
       >
         {children}
@@ -56,6 +58,8 @@ export function Tooltip({ content, children, delay = 400 }: TooltipProps) {
             style={{ left: coords.x, top: coords.y }}
           >
             <div
+              id={tooltipId}
+              role="tooltip"
               className={
                 'absolute bottom-full left-1/2 -translate-x-1/2 mb-0 ' +
                 'px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap ' +

@@ -9,9 +9,13 @@ interface ModalProps {
   width?: string;
 }
 
+const FOCUSABLE_SELECTOR =
+  'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
 export function Modal({ open, onClose, title, children, width = 'max-w-lg' }: ModalProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
+  const modalRef = useRef<HTMLDivElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   // Escape key
   const handleKey = useCallback(
@@ -32,6 +36,41 @@ export function Modal({ open, onClose, title, children, width = 'max-w-lg' }: Mo
     };
   }, [open, handleKey]);
 
+  // Focus trap: save previous focus, auto-focus first element, trap Tab
+  useEffect(() => {
+    if (!open) return;
+
+    previousFocusRef.current = document.activeElement as HTMLElement;
+
+    const focusableElements = modalRef.current?.querySelectorAll(FOCUSABLE_SELECTOR);
+    if (focusableElements?.length) {
+      (focusableElements[0] as HTMLElement).focus();
+    }
+
+    const handleTab = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab' || !modalRef.current) return;
+      const focusable = modalRef.current.querySelectorAll(FOCUSABLE_SELECTOR);
+      if (!focusable.length) return;
+
+      const first = focusable[0] as HTMLElement;
+      const last = focusable[focusable.length - 1] as HTMLElement;
+
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleTab);
+    return () => {
+      document.removeEventListener('keydown', handleTab);
+      previousFocusRef.current?.focus();
+    };
+  }, [open]);
+
   // Click outside
   const handleOverlayClick = (e: React.MouseEvent) => {
     if (e.target === overlayRef.current) onClose();
@@ -50,7 +89,10 @@ export function Modal({ open, onClose, title, children, width = 'max-w-lg' }: Mo
       }
     >
       <div
-        ref={panelRef}
+        ref={modalRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={title ? 'modal-title' : undefined}
         className={
           `${width} w-full ` +
           'bg-gray-900 border border-gray-700/50 rounded-xl shadow-2xl shadow-black/50 ' +
@@ -60,9 +102,10 @@ export function Modal({ open, onClose, title, children, width = 'max-w-lg' }: Mo
         {/* Header */}
         {title && (
           <div className="flex items-center justify-between px-5 pt-4 pb-3 border-b border-gray-800">
-            <h2 className="text-base font-semibold text-gray-100">{title}</h2>
+            <h2 id="modal-title" className="text-base font-semibold text-gray-100">{title}</h2>
             <button
               onClick={onClose}
+              aria-label="Close dialog"
               className={
                 'p-1.5 rounded-md text-gray-500 hover:text-gray-300 ' +
                 'hover:bg-white/[0.06] transition-colors cursor-pointer'

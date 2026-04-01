@@ -1,0 +1,94 @@
+{
+  "toolbar": {
+    "hideCatalog": "Hide catalog",
+    "showCatalog": "Show catalog",
+    "upload": "Upload floor plan image",
+    "pasteUrl": "Paste image URL",
+    "toggleGrid": "Toggle grid",
+    "toggleRulers": "Toggle rulers",
+    "measureDistance": "Measure distance (M)",
+    "cleanFloorPlan": "Remove furniture from floor plan",
+    "revertFloorPlan": "Revert to original floor plan",
+    "undo": "Undo (Ctrl+Z)",
+    "redo": "Redo (Ctrl+Y)",
+    "shortcuts": "Keyboard shortcuts (?)",
+    "exportLayout": "Export layout",
+    "export": "Export",
+    "saved": "Saved ✓"
+  },
+  "sidebar": {
+    "furniture": "Furniture",
+    "searchPlaceholder": "Search furniture…",
+    "noItems": "No furniture found",
+    "allCategory": "All"
+  },
+  "customUpload": {
+    "title": "Upload Furniture Photo",
+    "description": "Turn a photo into a 3D model"
+  },
+  "imageUpload": {
+    "heading": "Design your space",
+    "description": "Upload a floor plan image, then drag and drop furniture to create your perfect layout.",
+    "dropHere": "Drop your floor plan here",
+    "uploadCta": "Upload a floor plan to get started",
+    "browseHint": "Drag & drop or click to browse — PNG, JPG, GIF, BMP, WebP",
+    "loading": "Loading floor plan…",
+    "featureFurniture": "Drag & drop furniture",
+    "featureGrid": "Snap-to-grid",
+    "featurePreview": "3D preview",
+    "errorUnsupportedType": "Unsupported file type. Please use JPEG, PNG, GIF, BMP, or WebP.",
+    "errorFileTooLarge": "File is too large ({{size}} MB). Maximum size is 25 MB.",
+    "errorLoadFailed": "Failed to load image. The file may be corrupted — please try another.",
+    "remove": "Remove"
+  },
+  "exportModal": {
+    "title": "Export Project",
+    "exportPng": "Export as PNG",
+    "exportPngDesc": "Screenshot of the 2D canvas with furniture",
+    "exportSvg": "Export as SVG",
+    "exportSvgDesc": "Vector graphic of the furniture layout",
+    "exportPdf": "Export as PDF",
+    "exportPdfDesc": "Print-ready document with furniture list",
+    "exportJson": "Export as JSON",
+    "exportJsonDesc": "Full project file for re-importing later",
+    "importJson": "Import JSON",
+    "importJsonDesc": "Load a previously exported project file",
+    "downloaded": "Downloaded!",
+    "restored": "Restored!",
+    "importError": "Failed to import project. The file may be corrupted or in an unsupported format."
+  },
+  "editor": {
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "zoomToFit": "Zoom to fit",
+    "toggleGrid": "Toggle grid"
+  },
+  "shortcuts": {
+    "title": "Keyboard Shortcuts",
+    "subtitle": "Quick reference for all available shortcuts",
+    "general": "General",
+    "editing": "Editing",
+    "clipboard": "Clipboard",
+    "tools": "Tools",
+    "showShortcuts": "Show keyboard shortcuts",
+    "deselectCancel": "Deselect / Cancel",
+    "panCanvas": "Pan canvas",
+    "zoomInOut": "Zoom in/out",
+    "removeSelected": "Remove selected item",
+    "rotate45": "Rotate 45°",
+    "nudgePosition": "Nudge position (5px)",
+    "undo": "Undo",
+    "redo": "Redo",
+    "copySelected": "Copy selected",
+    "paste": "Paste",
+    "duplicate": "Duplicate",
+    "measureTool": "Measure distance tool",
+    "disableSnapping": "Disable grid snapping (hold)"
+  },
+  "preview": {
+    "title": "3D Preview",
+    "collapse": "Collapse 3D preview",
+    "expand": "Expand 3D preview",
+    "show": "Show 3D Preview"
+  }
+}
