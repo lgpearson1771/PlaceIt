@@ -1,6 +1,16 @@
 import { test, expect } from '@playwright/test';
+import path from 'path';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+const FIXTURE = path.resolve(__dirname, 'fixtures', 'test-floorplan.png');
 
 test.describe('Panel controls', () => {
+  async function uploadFloorPlan(page: import('@playwright/test').Page) {
+    const fileInput = page.locator('input[type="file"][accept*="image/png"]').first();
+    await fileInput.setInputFiles(FIXTURE);
+  }
   test('sidebar is visible by default', async ({ page }) => {
     await page.goto('/');
     const sidebar = page.locator('aside');
@@ -48,13 +58,31 @@ test.describe('Panel controls', () => {
     await expect(page.getByTitle('Collapse 3D preview')).toBeVisible({ timeout: 5000 });
   });
 
-  test('grid toggle button exists in toolbar', async ({ page }) => {
+  test('ruler toggle shows and hides ruler elements', async ({ page }) => {
     await page.goto('/');
-    // The grid toggle is an icon-only button in the toolbar
-    // We can verify it exists by checking the toolbar has multiple buttons
-    const toolbar = page.locator('header');
-    const buttons = toolbar.locator('button');
-    const count = await buttons.count();
-    expect(count).toBeGreaterThanOrEqual(5);
+
+    // Upload a floor plan first — rulers only render inside FloorPlanEditor
+    await uploadFloorPlan(page);
+    await expect(page.getByText('Design your space')).toBeHidden({ timeout: 10000 });
+
+    // Wait for the editor canvas to be ready
+    await expect(page.locator('canvas').first()).toBeVisible({ timeout: 10000 });
+
+    // Rulers should be hidden by default
+    await expect(page.getByTestId('horizontal-ruler')).not.toBeVisible();
+    await expect(page.getByTestId('vertical-ruler')).not.toBeVisible();
+
+    // Click the ruler toggle button
+    const rulerToggle = page.locator('header button:has(svg.lucide-ruler)');
+    await rulerToggle.click();
+
+    // Rulers should now be visible
+    await expect(page.getByTestId('horizontal-ruler')).toBeVisible({ timeout: 5000 });
+    await expect(page.getByTestId('vertical-ruler')).toBeVisible({ timeout: 5000 });
+
+    // Toggle off
+    await rulerToggle.click();
+    await expect(page.getByTestId('horizontal-ruler')).not.toBeVisible();
+    await expect(page.getByTestId('vertical-ruler')).not.toBeVisible();
   });
 });

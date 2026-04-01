@@ -39,6 +39,7 @@ test.describe('Floor plan upload', () => {
 
     // Wait for the editor to render, then check for Remove button
     await expect(page.getByText('Design your space')).toBeHidden({ timeout: 10000 });
-    await expect(page.getByRole('button', { name: /remove/i })).toBeVisible({ timeout: 5000 });
+    // Use icon-specific selector to avoid matching the toolbar "Remove furniture" clean button
+    await expect(page.locator('button:has(svg.lucide-trash-2)')).toBeVisible({ timeout: 10000 });
   });
 });
